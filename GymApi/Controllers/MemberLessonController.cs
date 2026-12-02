@@ -96,10 +96,34 @@ namespace GymApi.Controllers
             }
         }
 
-        
+        [HttpGet("allMembersAllLessonsById")]
+        public async Task<IActionResult> AllMembersAllLessonsById([FromQuery] Guid id)
+        {
+            try
+            {
 
+                var members = await _context.Members.
+                    Select(m => new
+                    {
+                        m.Id,
+                        m.Name,
+                        MemberLesson = m.Lessons.Select(l => l.Name).ToList()
+                    }
+                    ).SingleOrDefaultAsync(m => m.Id == id);
 
+                if (members is null)
+                {
+                    return StatusCode(404, new { message = "Nincs ilyen tag" });
+                }
 
+                return Ok(members);
 
+            }
+            catch (Exception exception)
+            {
+
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }

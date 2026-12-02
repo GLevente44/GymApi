@@ -53,7 +53,7 @@ namespace GymApi.Models
                         r => r.HasOne<Lesson>().WithMany()
                             .HasForeignKey("LessonId")
                             .HasConstraintName("memberlesson_ibfk_2"),
-                        l => l.HasOne<User>().WithMany()
+                        l => l.HasOne<Member>().WithMany()
                             .HasForeignKey("MemberId")
                             .HasConstraintName("memberlesson_ibfk_1"),
                         j =>
