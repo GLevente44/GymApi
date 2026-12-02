@@ -79,6 +79,23 @@ namespace GymApi.Controllers
             }
         }
 
+        [HttpGet("allMembersAllLessons")]
+        public async Task<IActionResult> AllMemberAllLessons()
+        {
+            try
+            {
+                var members = await _context.Members.Include(m => m.Lessons).Select(m => new { Members = m.Name, MemberLesson = m.Lessons }).ToListAsync();
+
+                return Ok(members);
+
+            }
+            catch (Exception exception)
+            {
+
+                return BadRequest(exception.Message);
+            }
+        }
+
         
 
 
