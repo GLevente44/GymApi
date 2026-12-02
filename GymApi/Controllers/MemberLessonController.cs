@@ -1,0 +1,58 @@
+﻿using GymApi.Models;
+using GymApi.Models.DTOs;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MySqlX.XDevAPI;
+
+namespace GymApi.Controllers
+{
+    [Route("/memberlesson")]
+    [ApiController]
+    public class MemberLessonController : ControllerBase
+    {
+        private readonly GymdbContext _context;
+
+        public MemberLessonController(GymdbContext context)
+        {
+            _context = context;
+        }
+
+
+        [HttpPost("assignlesson")]
+        public async Task<IActionResult> AssignLesson([FromBody] NewMemberLessonDto newMemberLessonDto)
+        {
+            try
+            {
+                var member = await _context.Members.Include(m => m.Lessons).SingleOrDefaultAsync(m => m.Id == newMemberLessonDto.MemberId);
+
+                var lesson = await _context.Lessons.FindAsync(newMemberLessonDto.LessonId);
+
+                if (member is null || lesson is null)
+                {
+                    return StatusCode(404, new { message = "Hibás member vagy lesson id" });
+                }
+
+                bool isCreated = member.Lessons.Any(l => l.Id == newMemberLessonDto.LessonId);
+
+                if (isCreated)
+                {
+                    return StatusCode(409, new { message = "Ilyen lessonje már van a membernek" });
+                }
+
+                member.Lessons.Add(lesson);
+                await _context.SaveChangesAsync();
+
+                return StatusCode(201, new { message = "Sikeres összevonás!" });
+            }
+
+            catch (Exception exception)
+            {
+
+                return BadRequest(exception.Message);
+            }
+        }
+
+        
+    }
+}
