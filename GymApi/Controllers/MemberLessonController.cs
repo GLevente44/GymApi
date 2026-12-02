@@ -52,7 +52,37 @@ namespace GymApi.Controllers
                 return BadRequest(exception.Message);
             }
         }
+        [HttpDelete("removelesson")]
+        public async Task<IActionResult> RemoveLesson([FromBody] DeleteMemberLessonDto deleteMemberLessonDto)
+        {
+
+
+            try
+            {
+                var member = await _context.Members.Include(m => m.Lessons).FirstOrDefaultAsync(m => m.Id == deleteMemberLessonDto.MemberId);
+                var lesson = await _context.Lessons.FindAsync(deleteMemberLessonDto.LessonId);
+
+                if (member is null || lesson is null)
+                {
+                    return StatusCode(404, new { message = "Hibás member vagy lesson id" });
+                }
+
+                member.Lessons.Remove(lesson);
+                await _context.SaveChangesAsync();
+                return StatusCode(200, new { message = "Sikeres törlés" });
+            }
+
+            catch (Exception exception)
+            {
+
+                return BadRequest(exception.Message);
+            }
+        }
 
         
+
+
+
+
     }
 }
