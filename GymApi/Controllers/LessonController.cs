@@ -49,6 +49,28 @@ namespace GymApi.Controllers
 
         }
 
+        [HttpGet("getAllLesson")]
+        public async Task<IActionResult> GetAllLesson()
+        {
+            try
+            {
+                var lessons = await _context.Lessons.ToListAsync();
+                if (lessons is not null)
+                {
+                    return StatusCode(200, new { message = "Lekérdezve", result = lessons });
+
+                }
+                return StatusCode(404, new { message = "Hiba", result = lessons });
+
+            }
+            catch (Exception exception)
+            {
+
+                return BadRequest(exception.Message);
+            }
+
+        }
+
 
 
 
