@@ -71,6 +71,31 @@ namespace GymApi.Controllers
 
         }
 
+        [HttpGet("byId")]
+        public async Task<IActionResult> GetLessonById([FromQuery] Guid id)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.SingleOrDefaultAsync(l => l.Id == id);
+
+                if (lesson is not null)
+                {
+                    return StatusCode(200, new { message = "Lekérdezve", result = lesson });
+
+                }
+                return StatusCode(404, new { message = "Hiba", result = lesson });
+
+            }
+            catch (Exception exception)
+            {
+
+                return BadRequest(exception.Message);
+            }
+
+        }
+
+
+
 
 
 
