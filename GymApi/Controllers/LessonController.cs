@@ -94,7 +94,32 @@ namespace GymApi.Controllers
 
         }
 
+        [HttpPut("updateLesson")]
+        public async Task<IActionResult> UpdateLesson([FromQuery] Guid id, UpdateLessonDto updateLessonDto)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.FirstOrDefaultAsync(l => l.Id == id);
 
+                if (lesson is not null)
+                {
+                    lesson.Name = updateLessonDto.Name;
+
+                    _context.Lessons.Update(lesson);
+                    await _context.SaveChangesAsync();
+                    return StatusCode(200, new { message = "Lekérdezve", result = lesson });
+
+                }
+                return StatusCode(404, new { message = "Nincs találat", result = lesson });
+
+            }
+            catch (Exception exception)
+            {
+
+                return BadRequest(exception.Message);
+            }
+
+        }
 
 
 

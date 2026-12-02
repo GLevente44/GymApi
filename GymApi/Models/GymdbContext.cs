@@ -38,7 +38,7 @@ namespace GymApi.Models
             {
                 entity.HasKey(e => e.Id).HasName("PRIMARY");
 
-                entity.ToTable("users");
+                entity.ToTable("members");
 
                 entity.Property(e => e.Email).HasMaxLength(50);
                 entity.Property(e => e.Name).HasMaxLength(50);
