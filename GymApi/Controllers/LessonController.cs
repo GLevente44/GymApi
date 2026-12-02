@@ -50,5 +50,7 @@ namespace GymApi.Controllers
         }
 
 
+
+
     }
 }
